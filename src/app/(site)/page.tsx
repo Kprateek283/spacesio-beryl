@@ -1,16 +1,18 @@
 import dynamic from 'next/dynamic';
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { buildMetadata, serializeJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: { absolute: siteConfig.title },
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = buildMetadata({
+  path: "/",
+  title: siteConfig.title,
+  description: siteConfig.description,
+  absoluteTitle: true,
+});
 
 // Dynamically import below-the-fold sections to reduce initial JS payload
 const MaterialsSection = dynamic(() => import("@/components/sections/MaterialsSection").then(mod => mod.MaterialsSection));
-// const VisualizerTeaserSection = dynamic(() => import("@/components/sections/VisualizerTeaserSection").then(mod => mod.VisualizerTeaserSection));
 const FinalCTASection = dynamic(() => import("@/components/sections/FinalCTASection").then(mod => mod.FinalCTASection));
 
 export default function Home() {
@@ -54,6 +56,10 @@ export default function Home() {
           areaServed: "IN",
           availableLanguage: ["English", "Hindi"],
         },
+        areaServed: [
+          { "@type": "City", name: "New Delhi" },
+          { "@type": "Country", name: "India" },
+        ],
         ...(sameAs.length > 0 && { sameAs }),
       },
       {
@@ -71,11 +77,10 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <HeroSection />
       <MaterialsSection />
-      {/* <VisualizerTeaserSection /> */}
       <FinalCTASection />
       
     </>

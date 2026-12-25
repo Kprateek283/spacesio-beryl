@@ -67,6 +67,7 @@ export function Footer() {
                 <li><Link href="/collection/flooring" className="hover:text-white transition-colors">Flooring</Link></li>
                 <li><Link href="/collection/wall" className="hover:text-white transition-colors">Wall Coverings</Link></li>
                 <li><Link href="/collection/window" className="hover:text-white transition-colors">Window Treatments</Link></li>
+                <li><Link href="/collection/exterior" className="hover:text-white transition-colors">Exterior Decking</Link></li>
                 <li><Link href="/collection" className="hover:text-white transition-colors">View All</Link></li>
               </ul>
             </div>

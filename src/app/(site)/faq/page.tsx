@@ -2,12 +2,13 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { getFaqs } from "@/lib/api/faqs";
 import { Faq } from "@/data/faqs";
+import { buildMetadata, faqSchema, serializeJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
+  path: "/faq",
   title: "FAQ",
-  alternates: { canonical: "/faq" },
-  description: "Answers to common questions about ordering, samples, installation, and more.",
-};
+  description: "Answers to common questions about ordering, samples, installation, and warranties.",
+});
 
 function groupByCategory(faqs: Faq[]): [string, Faq[]][] {
   const groups = new Map<string, Faq[]>();
@@ -25,6 +26,10 @@ export default async function FaqPage() {
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema(faqs)) }}
+      />
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 mb-16 md:mb-24 text-center md:text-left">
         <div className="text-xs tracking-widest uppercase text-muted-foreground font-medium mb-6">
           Support

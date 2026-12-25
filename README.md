@@ -43,6 +43,5 @@ npm run start
 2. Collection
 3. Product pages
 4. 3D showroom
-5. Visualizer
-6. Performance optimization
-7. Production deployment
+5. Performance optimization
+6. Production deployment

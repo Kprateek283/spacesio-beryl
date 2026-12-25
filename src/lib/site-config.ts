@@ -1,16 +1,15 @@
 export const siteConfig = {
   name: "Spacesio Beryl",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.spacesioberyl.com").replace(/\/$/, ""),
-  title: "Spacesio Beryl – Premium Flooring, Wall & Exterior Surfaces",
+  title: "Spacesio Beryl – Luxury Flooring & Surfaces in New Delhi",
   description:
-    "Spacesio Beryl offers premium architectural flooring, wall coverings, window and exterior surface solutions for luxury residential and commercial spaces.",
+    "Premium architectural flooring, wall coverings, window blinds & exterior decking in New Delhi, India for luxury residential and commercial spaces.",
   companyName: "Spacesio Beryl",
   navigation: [
     { name: "Home", href: "/" },
     { name: "Collection", href: "/collection" },
     { name: "Projects", href: "/projects" },
     { name: "About", href: "/about" },
-    // { name: "Visualizer", href: "/visualizer" },
   ],
   socialLinks: {
     instagram: "https://www.instagram.com/spacesio_beryl/",

@@ -1,7 +1,9 @@
-import { getProductBySlug, getRelatedProducts } from "@/lib/api/products";
+import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/api/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
+import { absoluteUrl, buildMetadata, serializeJsonLd } from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import { ProductBreadcrumbs } from "@/components/products/ProductBreadcrumbs";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductSpecifications } from "@/components/products/ProductSpecifications";
@@ -20,28 +22,15 @@ export async function generateMetadata(
 
   const title = product.name;
   const description = product.shortDescription || `${product.name}, a premium ${product.subcategory || product.category} material by Spacesio Beryl.`;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.spacesioberyl.com';
+  const image = product.heroImage || product.images[0];
 
-  return {
+  return buildMetadata({
+    path: `/collection/${params.category}/${params.product}`,
     title,
     description,
-    alternates: {
-      canonical: `${baseUrl}/collection/${params.category}/${params.product}`,
-    },
-    openGraph: {
-      title: `${title} | Spacesio Beryl`,
-      description,
-      url: `${baseUrl}/collection/${params.category}/${params.product}`,
-      images: [
-        {
-          url: product.heroImage || product.images[0] || '',
-          width: 1200,
-          height: 630,
-          alt: product.name,
-        },
-      ],
-    },
-  };
+    image,
+    imageAlt: product.name,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -51,20 +40,25 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
 
-  const related = await getRelatedProducts(product);
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.spacesioberyl.com';
+  const [related, categories] = await Promise.all([
+    getRelatedProducts(product),
+    getCategories(),
+  ]);
+  const categoryName = categories.find((c) => c.slug === product.category)?.name || product.category;
+  const baseUrl = siteConfig.url;
+  const productImage = product.heroImage || product.images[0];
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    image: product.heroImage || product.images[0],
+    ...(productImage ? { image: absoluteUrl(productImage) } : {}),
     description: product.description,
     brand: {
       "@type": "Brand",
-      name: "Spacesio Beryl"
+      name: siteConfig.name
     },
-    category: product.category,
+    category: categoryName,
     url: `${baseUrl}/collection/${product.category}/${product.slug}`
   };
 
@@ -84,7 +78,7 @@ export default async function ProductPage({ params }: Props) {
     },{
       "@type": "ListItem",
       "position": 3,
-      "name": product.category,
+      "name": categoryName,
       "item": `${baseUrl}/collection/${product.category}`
     },{
       "@type": "ListItem",
@@ -98,11 +92,11 @@ export default async function ProductPage({ params }: Props) {
     <div className="pt-32 pb-24 min-h-screen bg-background">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col gap-12">
 

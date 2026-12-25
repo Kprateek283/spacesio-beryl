@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     url: siteConfig.url,
-    locale: "en_US",
+    locale: "en_IN",
     images: [
       {
         url: "/assets/images/landing/hero.jpg",

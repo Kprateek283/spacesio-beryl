@@ -2,12 +2,13 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
+  path: "/contact",
   title: "Contact",
-  alternates: { canonical: "/contact" },
-  description: "Tell us about your project, material requirements or space.",
-};
+  description: "Tell us about your project, material requirements or space in New Delhi and across India.",
+});
 
 export default function ContactPage() {
   return (

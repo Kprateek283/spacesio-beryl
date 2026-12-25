@@ -2,12 +2,13 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 import { siteConfig } from "@/lib/site-config";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  alternates: { canonical: "/privacy" },
   description: `How ${siteConfig.name} collects, uses and protects the personal information you share with us.`,
-};
+});
 
 const { email } = siteConfig.contact;
 

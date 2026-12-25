@@ -13,26 +13,31 @@ import { getLenis } from "@/hooks/useLenis";
 const slides = [
   {
     image: "/assets/images/landing/hero.jpg",
+    alt: "Spacesio Beryl luxury architectural interior featuring premium flooring and wall surfaces",
     titleLines: ["Spacesio", "Beryl"],
     subtitle: "Create your own space with Spacesio."
   },
   {
     image: "/assets/images/landing/material-wood.jpg",
+    alt: "Engineered wood and hardwood flooring surface texture by Spacesio Beryl",
     titleLines: ["Premium", "Flooring"],
     subtitle: "Engineered Wood, Hardwood & Resilient Surfaces."
   },
   {
     image: "/assets/images/landing/material-wall.jpg",
+    alt: "Textured luxury wallpaper and architectural wall covering",
     titleLines: ["Luxury", "Wallpapers"],
     subtitle: "Textured, Minimal & Hand-crafted Wall Coverings."
   },
   {
     image: "/assets/images/landing/blinds.jpg",
+    alt: "Modern light-filtering and motorized window blinds in an architectural interior",
     titleLines: ["Elegant", "blinds"],
     subtitle: "Light Filtering & Motorized Window Treatments."
   },
   {
     image: "/assets/images/landing/deck.jpg",
+    alt: "Weather-resistant IPE wood exterior decking installation",
     titleLines: ["Exterior", "Decks"],
     subtitle: "Durable IPE Wood & Weather-resistant Surfaces."
   }
@@ -328,7 +333,7 @@ export function HeroSection() {
             key={`bg-${idx}`}
             data-slide={idx}
             src={slide.image}
-            alt={slide.titleLines.join(' ')}
+            alt={slide.alt}
             fill
             priority={idx === 0}
             quality={65}

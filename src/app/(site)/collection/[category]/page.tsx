@@ -3,6 +3,7 @@ import { CategoryNavigation } from "@/components/collection/CategoryNavigation";
 import { ClientCollectionGrid } from "@/components/collection/ClientCollectionGrid";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const categories = await getCategories();
@@ -19,11 +20,11 @@ export async function generateMetadata({ params }: { params: { category: string 
     return { title: 'Category Not Found', robots: { index: false } };
   }
 
-  return {
+  return buildMetadata({
+    path: `/collection/${currentCat.slug}`,
     title: `${currentCat.name} Collection`,
-    alternates: { canonical: `/collection/${currentCat.slug}` },
-    description: currentCat.description || `Explore our premium collection of ${currentCat.name.toLowerCase()} for luxury architectural spaces.`,
-  };
+    description: currentCat.description || `Explore our premium collection of ${currentCat.name.toLowerCase()} for luxury architectural spaces in India.`,
+  });
 }
 
 export default async function CategoryPage({

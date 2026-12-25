@@ -2,12 +2,13 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 import { siteConfig } from "@/lib/site-config";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
+  path: "/terms",
   title: "Terms of Use",
-  alternates: { canonical: "/terms" },
   description: `The terms that apply when you use the ${siteConfig.name} website.`,
-};
+});
 
 const sections: LegalSection[] = [
   {
